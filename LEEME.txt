@@ -1,0 +1,24 @@
+PROYECTO INTEGRADOR - Minería de Datos - Maestría en Estadística, UCE
+Factores asociados a la desnutrición crónica infantil (DCI) y perfiles de vulnerabilidad en Ecuador (ENDI R1-R3)
+Autor: Danilo J. Vera-Ponce (trabajo individual)
+Repositorio: https://github.com/VeraPDJ/dci-ecuador-endi
+
+CONTENIDO
+ informe_proyecto.qmd / .html   Informe (secciones 1-10 de la guía). El .html es autocontenido.
+ presentacion_proyecto.qmd / .pdf   Presentación (Beamer, plantilla UCE: estilo_uce.sty, logo_uce.png).
+ proyecto_integrador.R          Todo el cálculo en un solo script, por PASOS (0 a 10).
+ descargar_datos.R              Descarga las bases completas de la ENDI (.rds) desde el INEC.
+ referencias.bib, apa.csl       Bibliografía en APA 7.
+ data/                          Patrones OMS 2006 (oms_lhfa.csv) y corpus_dci.rds (corpus de noticias usado).
+                                Las bases de la ENDI NO se incluyen por su tamaño: se descargan con descargar_datos.R.
+ salidas/                       Resultados guardados (.rds) que leen el informe y la presentación.
+ figuras/                       Figuras generadas por el script.
+ armonizacion_ENDI_diccionarios.xlsx  Matriz de armonización de variables entre rondas.
+
+REPRODUCIR (R >= 4.4; paquetes en el PASO 0 de proyecto_integrador.R; Quarto)
+ 1. Rscript descargar_datos.R          (bases completas en data/BDD_ENDI_R*_rds/)
+ 2. Rscript proyecto_integrador.R      (el ajuste de hiperparámetros queda en salidas/tuning_*.rds y se reutiliza)
+ 3. quarto render informe_proyecto.qmd
+ 4. quarto render presentacion_proyecto.qmd
+ El corpus de noticias (PASO 8, Google Noticias RSS) cambia con la fecha: se entrega el usado en data/corpus_dci.rds.
+ Semilla fija 2026. Rutas relativas.
